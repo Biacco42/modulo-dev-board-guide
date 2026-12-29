@@ -309,14 +309,14 @@
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: <em>08a86e6690e06399334f8f52eca558ff12a09fbd</em>
       import: app/west.yml
 <em>    - name: zmk-component-modulo
       remote: biacco42
       revision: v1.0.0</em>
   self:
     path: config</code></pre>
-      <p>ZMK は <code>main</code> を使います。v0.3 以前では使えません。</p></li>
+      <p>ZMK は、zmk-component-modulo v1.0.0 でビルドを確認したコミット（2026-11-28 の <code>main</code>）に固定しています。<code>main</code> と書くと、ZMK 側の変更で急にビルドできなくなることがあります。v0.3 以前の ZMK では使えません。</p></li>
     <li><h4><code>build.yaml</code> でボードを指定する</h4>
 <pre><code>include:
   - board: <em>modulo_dev_board/nrf5340/cpuapp/zmk</em>
