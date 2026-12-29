@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="735" viewBox="0 0 1250 735" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<title>modulo dev board 外形とパッドの位置（部品面から見た図、単位 mm）</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#2b5fa8"/></marker>
+<pattern id="hr" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fbf1ec"/><line x1="0" y1="0" x2="0" y2="9" stroke="#b4532a" stroke-width="2.4" opacity=".5"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="38" font-size="22" text-anchor="start" fill="#1f4a37" font-weight="700">① 外形とパッドの位置</text>
+<text x="40" y="64" font-size="15" text-anchor="start" fill="#56605b" font-weight="400">部品面から見た図　単位 mm　パッドの中心は基板の辺の上</text>
+<rect x="175" y="165" width="894.08" height="391.16" rx="0" fill="#eef4f0" stroke="#1f4a37" stroke-width="2"/>
+<rect x="221.2" y="165" width="204.6" height="314.6" rx="0" fill="#dfe5e2" stroke="#8b9690" stroke-width="1"/>
+<text x="323.5" y="319.0" font-size="16" text-anchor="middle" fill="#46504b" font-weight="700">MDBT53-1M</text>
+<text x="323.5" y="339.9" font-size="13" text-anchor="middle" fill="#46504b" font-weight="400">（nRF5340）</text>
+<text x="323.5" y="195.8" font-size="13" text-anchor="middle" fill="#46504b" font-weight="400">アンテナ側</text>
+<rect x="810.14" y="165" width="196.68" height="161.7" rx="0" fill="#dfe5e2" stroke="#8b9690" stroke-width="1"/>
+<text x="908.48" y="288.2" font-size="15" text-anchor="middle" fill="#46504b" font-weight="700">USB Type-C</text>
+<rect x="551.2" y="256.3" width="66.0" height="55.0" rx="0" fill="#dfe5e2" stroke="#8b9690" stroke-width="1"/>
+<rect x="659" y="253" width="44" height="44" rx="0" fill="#dfe5e2" stroke="#8b9690" stroke-width="1"/>
+<text x="584.2" y="330.0" font-size="13" text-anchor="middle" fill="#46504b" font-weight="400">リセット</text>
+<text x="584.2" y="345.4" font-size="13" text-anchor="middle" fill="#46504b" font-weight="400">(18.6, 5.4)</text>
+<text x="681.0" y="330.0" font-size="13" text-anchor="middle" fill="#46504b" font-weight="400">LED</text>
+<text x="681.0" y="345.4" font-size="13" text-anchor="middle" fill="#46504b" font-weight="400">(23.0, 5.0)</text>
+<rect x="175.0" y="259.16" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M175.0 265.76 A11.0 11.0 0 0 1 175.0 287.76 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="175.0" y="315.04" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M175.0 321.64 A11.0 11.0 0 0 1 175.0 343.64 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="175.0" y="370.92" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M175.0 377.52 A11.0 11.0 0 0 1 175.0 399.52 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="175.0" y="426.8" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M175.0 433.4 A11.0 11.0 0 0 1 175.0 455.4 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="175.0" y="482.68" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M175.0 489.28 A11.0 11.0 0 0 1 175.0 511.28 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="213.28" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M219.88 556.16 A11.0 11.0 0 0 1 241.88 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="269.16" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M275.76 556.16 A11.0 11.0 0 0 1 297.76 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="325.04" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M331.64 556.16 A11.0 11.0 0 0 1 353.64 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="380.92" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M387.52 556.16 A11.0 11.0 0 0 1 409.52 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="436.8" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M443.4 556.16 A11.0 11.0 0 0 1 465.4 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="492.68" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M499.28 556.16 A11.0 11.0 0 0 1 521.28 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="548.56" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M555.16 556.16 A11.0 11.0 0 0 1 577.16 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="604.44" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M611.04 556.16 A11.0 11.0 0 0 1 633.04 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="660.32" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M666.92 556.16 A11.0 11.0 0 0 1 688.92 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="716.2" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M722.8 556.16 A11.0 11.0 0 0 1 744.8 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="772.08" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M778.68 556.16 A11.0 11.0 0 0 1 800.68 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="827.96" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M834.56 556.16 A11.0 11.0 0 0 1 856.56 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="883.84" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M890.44 556.16 A11.0 11.0 0 0 1 912.44 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="939.72" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M946.32 556.16 A11.0 11.0 0 0 1 968.32 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="995.6" y="534.16" width="35.2" height="22.0" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M1002.2 556.16 A11.0 11.0 0 0 1 1024.2 556.16 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="1047.08" y="203.28" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M1069.08 209.88 A11.0 11.0 0 0 0 1069.08 231.88 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="1047.08" y="259.16" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M1069.08 265.76 A11.0 11.0 0 0 0 1069.08 287.76 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="1047.08" y="315.04" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M1069.08 321.64 A11.0 11.0 0 0 0 1069.08 343.64 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="1047.08" y="370.92" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M1069.08 377.52 A11.0 11.0 0 0 0 1069.08 399.52 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="1047.08" y="426.8" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M1069.08 433.4 A11.0 11.0 0 0 0 1069.08 455.4 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<rect x="1047.08" y="482.68" width="22.0" height="35.2" rx="0" fill="#d9a400" stroke="#8a6900" stroke-width="1"/>
+<path d="M1069.08 489.28 A11.0 11.0 0 0 0 1069.08 511.28 z" fill="#fff" stroke="#8a6900" stroke-width="1"/>
+<text x="201.4" y="281.8" font-size="14" text-anchor="start" fill="#1f4a37" font-weight="700">L1</text>
+<text x="201.4" y="337.6" font-size="14" text-anchor="start" fill="#1f4a37" font-weight="700">L2</text>
+<text x="201.4" y="393.5" font-size="14" text-anchor="start" fill="#1f4a37" font-weight="700">L3</text>
+<text x="201.4" y="449.4" font-size="14" text-anchor="start" fill="#1f4a37" font-weight="700">L4</text>
+<text x="201.4" y="505.3" font-size="14" text-anchor="start" fill="#1f4a37" font-weight="700">L5</text>
+<text x="230.9" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B1</text>
+<text x="286.8" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B2</text>
+<text x="342.6" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B3</text>
+<text x="398.5" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B4</text>
+<text x="454.4" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B5</text>
+<text x="510.3" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B6</text>
+<text x="566.2" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B7</text>
+<text x="622.0" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B8</text>
+<text x="677.9" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B9</text>
+<text x="733.8" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B10</text>
+<text x="789.7" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B11</text>
+<text x="845.6" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B12</text>
+<text x="901.4" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B13</text>
+<text x="957.3" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B14</text>
+<text x="1013.2" y="529.8" font-size="14" text-anchor="middle" fill="#1f4a37" font-weight="700">B15</text>
+<text x="1042.7" y="225.9" font-size="14" text-anchor="end" fill="#1f4a37" font-weight="700">R1</text>
+<text x="1042.7" y="281.8" font-size="14" text-anchor="end" fill="#1f4a37" font-weight="700">R2</text>
+<text x="1042.7" y="337.6" font-size="14" text-anchor="end" fill="#1f4a37" font-weight="700">R3</text>
+<text x="1042.7" y="393.5" font-size="14" text-anchor="end" fill="#1f4a37" font-weight="700">R4</text>
+<text x="1042.7" y="449.4" font-size="14" text-anchor="end" fill="#1f4a37" font-weight="700">R5</text>
+<text x="1042.7" y="505.3" font-size="14" text-anchor="end" fill="#1f4a37" font-weight="700">R6</text>
+<circle cx="175" cy="165" r="5" fill="#b4532a"/>
+<text x="163" y="153" font-size="14" text-anchor="end" fill="#b4532a" font-weight="700">原点 (0, 0)</text>
+<line x1="175" y1="161" x2="175" y2="94" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1069.08" y1="161" x2="1069.08" y2="94" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="175" y1="99" x2="1069.08" y2="99" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="622.04" y="92" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600">40.64</text>
+<line x1="175" y1="161" x2="175" y2="132" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="908.48" y1="161" x2="908.48" y2="132" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="175" y1="137" x2="908.48" y2="137" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="541.74" y="130" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600">33.34（USB Type-C の中心）</text>
+<line x1="908.48" y1="161" x2="908.48" y2="266.2" stroke="#2b5fa8" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<line x1="175" y1="560.16" x2="175" y2="601.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="230.88" y1="560.16" x2="230.88" y2="601.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="175" y1="596.16" x2="230.88" y2="596.16" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="202.94" y="618.16" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600">2.54</text>
+<line x1="230.88" y1="560.16" x2="230.88" y2="601.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1013.2" y1="560.16" x2="1013.2" y2="601.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="230.88" y1="596.16" x2="1013.2" y2="596.16" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="622.04" y="618.16" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600">14 × 2.54 = 35.56（B1〜B15）</text>
+<line x1="1013.2" y1="560.16" x2="1013.2" y2="601.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1069.08" y1="560.16" x2="1069.08" y2="601.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1013.2" y1="596.16" x2="1069.08" y2="596.16" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="1041.1399999999999" y="618.16" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600">2.54</text>
+<line x1="171" y1="165" x2="125" y2="165" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="171" y1="276.76" x2="125" y2="276.76" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="130" y1="165" x2="130" y2="276.76" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="123" y="220.88" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600" transform="rotate(-90 123 220.88)">5.08</text>
+<line x1="171" y1="276.76" x2="125" y2="276.76" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="171" y1="500.28" x2="125" y2="500.28" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="130" y1="276.76" x2="130" y2="500.28" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="123" y="388.52" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600" transform="rotate(-90 123 388.52)">4 × 2.54 = 10.16</text>
+<line x1="171" y1="500.28" x2="125" y2="500.28" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="171" y1="556.16" x2="125" y2="556.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="130" y1="500.28" x2="130" y2="556.16" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="123" y="528.22" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600" transform="rotate(-90 123 528.22)">2.54</text>
+<line x1="1073.08" y1="165" x2="1119.08" y2="165" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1073.08" y1="220.88" x2="1119.08" y2="220.88" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1114.08" y1="165" x2="1114.08" y2="220.88" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="1134.08" y="192.94" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600" transform="rotate(-90 1134.08 192.94)">2.54</text>
+<line x1="1073.08" y1="220.88" x2="1119.08" y2="220.88" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1073.08" y1="500.28" x2="1119.08" y2="500.28" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1114.08" y1="220.88" x2="1114.08" y2="500.28" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="1134.08" y="360.58" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600" transform="rotate(-90 1134.08 360.58)">5 × 2.54 = 12.70</text>
+<line x1="1073.08" y1="500.28" x2="1119.08" y2="500.28" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1073.08" y1="556.16" x2="1119.08" y2="556.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1114.08" y1="500.28" x2="1114.08" y2="556.16" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="1134.08" y="528.22" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600" transform="rotate(-90 1134.08 528.22)">2.54</text>
+<line x1="1073.08" y1="165" x2="1179.08" y2="165" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1073.08" y1="556.16" x2="1179.08" y2="556.16" stroke="#2b5fa8" stroke-width="0.8"/>
+<line x1="1174.08" y1="165" x2="1174.08" y2="556.16" stroke="#2b5fa8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="1194.08" y="360.58" font-size="16" text-anchor="middle" fill="#2b5fa8" font-weight="600" transform="rotate(-90 1194.08 360.58)">17.78</text>
+<text x="40" y="675" font-size="15" text-anchor="start" fill="#1b1f1d" font-weight="400">・パッドのピッチはすべて 2.54 mm。角と上辺にはパッドがありません。基板の厚さは 1.6 mm。</text>
+<text x="40" y="702" font-size="15" text-anchor="start" fill="#1b1f1d" font-weight="400">・x は右向き、y は下向きが正。各パッドの座標は表と CSV にあります。</text>
+</svg>

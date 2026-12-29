@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1439" height="862" viewBox="0 0 1439 862">
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#b0b8c0" stroke-width="3"/></pattern><clipPath id="board"><rect x="250.0" y="120.0" width="975.4" height="426.7"/></clipPath></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="50.0" y="44.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="30" font-weight="bold" fill="#111" text-anchor="start">modulo dev board　ピン配置</text>
+<text x="50.0" y="78.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="20" fill="#444" text-anchor="start">部品面（表面）から見た図。キーボード基板側のフットプリントもこの向きで作る。ピッチ 2.54 mm、中心はすべて 2.54 mm グリッド上</text>
+<rect x="250.0" y="120.0" width="975.4" height="426.7" rx="2" fill="#eef3ee" stroke="#2e4d38" stroke-width="3"/>
+<rect x="250.0" y="120.0" width="670.6" height="88.8" fill="url(#hatch)" stroke="#8a949c" stroke-dasharray="6,4"/>
+<text x="722.1" y="157.2" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="17" fill="#4a545c" text-anchor="middle">アンテナのキープアウト</text>
+<text x="722.1" y="186.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#4a545c" text-anchor="middle">（全層とも銅箔なし）</text>
+<rect x="300.4" y="120.0" width="223.2" height="343.2" fill="#d9dee3" fill-opacity="0.85" stroke="#5f6b75" stroke-width="2"/>
+<text x="412.0" y="412.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#33404a" text-anchor="middle">MDBT53-1M</text>
+<text x="412.0" y="436.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" fill="#33404a" text-anchor="middle">（nRF5340）</text>
+<rect x="922.5" y="120.0" width="255.4" height="182.4" fill="#ffffff" fill-opacity="0.7" stroke="#7b8790" stroke-width="1.5"/>
+<text x="1050.2" y="216.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" fill="#3d4850" text-anchor="middle">USB-C</text>
+<rect x="638.8" y="210.0" width="115.2" height="79.2" fill="#ffffff" fill-opacity="0.7" stroke="#7b8790" stroke-width="1.5"/>
+<text x="696.4" y="255.2" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" fill="#3d4850" text-anchor="middle">リセット SW</text>
+<rect x="765.5" y="210.0" width="73.0" height="60.0" fill="#ffffff" fill-opacity="0.7" stroke="#7b8790" stroke-width="1.5"/>
+<text x="802.0" y="245.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" fill="#3d4850" text-anchor="middle">LED</text>
+<circle cx="615.8" cy="302.9" r="18.0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="615.8" y="342.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" font-weight="bold" fill="#7a4a00" text-anchor="middle">GND</text>
+<circle cx="676.7" cy="302.9" r="18.0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="676.7" y="342.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" font-weight="bold" fill="#7a4a00" text-anchor="middle">CLK</text>
+<circle cx="737.7" cy="302.9" r="18.0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="737.7" y="342.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" font-weight="bold" fill="#7a4a00" text-anchor="middle">DIO</text>
+<circle cx="798.6" cy="302.9" r="18.0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="798.6" y="342.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" font-weight="bold" fill="#7a4a00" text-anchor="middle">3V3</text>
+<text x="707.2" y="366.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" fill="#7a4a00" text-anchor="middle">SWD（J2、裏面）</text>
+<circle cx="874.0" cy="379.2" r="18.0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="900.4" y="384.2" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#7a4a00" text-anchor="start">VBUS（TP1、裏面）</text>
+<circle cx="250.0" cy="241.9" r="19.2" fill="#6a3fb5" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="250.0" cy="241.9" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="216.0" y="246.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">L1</text>
+<g><rect x="86.0" y="225.9" width="104.0" height="32.0" rx="5" fill="#6a3fb5"/><text x="138.0" y="248.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">RESET</text></g>
+<circle cx="250.0" cy="302.9" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="250.0" cy="302.9" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="216.0" y="307.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">L2</text>
+<g><rect x="86.0" y="286.9" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="138.0" y="309.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.24</text></g>
+<circle cx="250.0" cy="363.8" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="250.0" cy="363.8" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="216.0" y="368.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">L3</text>
+<g><rect x="86.0" y="347.8" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="138.0" y="370.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.18</text></g>
+<circle cx="250.0" cy="424.8" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="250.0" cy="424.8" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="216.0" y="429.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">L4</text>
+<g><rect x="86.0" y="408.8" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="138.0" y="431.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.07</text></g>
+<text x="72.0" y="430.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" font-weight="bold" fill="#1d7a3a" text-anchor="end">AIN3</text>
+<circle cx="250.0" cy="485.8" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="250.0" cy="485.8" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="216.0" y="490.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">L5</text>
+<g><rect x="86.0" y="469.8" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="138.0" y="492.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.05</text></g>
+<circle cx="311.0" cy="546.7" r="19.2" fill="#222222" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="311.0" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="311.0" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B1</text>
+<g transform="rotate(-90 311.0 650.7)"><rect x="259.0" y="634.7" width="104.0" height="32.0" rx="5" fill="#222222"/><text x="311.0" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">GND</text></g>
+<circle cx="371.9" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="371.9" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="371.9" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B2</text>
+<g transform="rotate(-90 371.9 650.7)"><rect x="319.9" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="371.9" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.17</text></g>
+<circle cx="432.9" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="432.9" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="432.9" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B3</text>
+<g transform="rotate(-90 432.9 650.7)"><rect x="380.9" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="432.9" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.16</text></g>
+<circle cx="493.8" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="493.8" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="493.8" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B4</text>
+<g transform="rotate(-90 493.8 650.7)"><rect x="441.8" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="493.8" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.14</text></g>
+<circle cx="554.8" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="554.8" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="554.8" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B5</text>
+<g transform="rotate(-90 554.8 650.7)"><rect x="502.8" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="554.8" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.08</text></g>
+<circle cx="615.8" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="615.8" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="615.8" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B6</text>
+<g transform="rotate(-90 615.8 650.7)"><rect x="563.8" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="615.8" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.03</text></g>
+<circle cx="676.7" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="676.7" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="676.7" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B7</text>
+<g transform="rotate(-90 676.7 650.7)"><rect x="624.7" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="676.7" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.02</text></g>
+<circle cx="737.7" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="737.7" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="737.7" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B8</text>
+<g transform="rotate(-90 737.7 650.7)"><rect x="685.7" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="737.7" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.06</text></g>
+<text x="737.7" y="714.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" font-weight="bold" fill="#1d7a3a" text-anchor="end" transform="rotate(-90 737.7 708.7)">AIN2</text>
+<circle cx="798.6" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="798.6" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="798.6" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B9</text>
+<g transform="rotate(-90 798.6 650.7)"><rect x="746.6" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="798.6" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.04</text></g>
+<text x="798.6" y="714.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="16" font-weight="bold" fill="#1d7a3a" text-anchor="end" transform="rotate(-90 798.6 708.7)">AIN0</text>
+<circle cx="859.6" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="859.6" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="859.6" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B10</text>
+<g transform="rotate(-90 859.6 650.7)"><rect x="807.6" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="859.6" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.00</text></g>
+<circle cx="920.6" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="920.6" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="920.6" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B11</text>
+<g transform="rotate(-90 920.6 650.7)"><rect x="868.6" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="920.6" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.15</text></g>
+<circle cx="981.5" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="981.5" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="981.5" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B12</text>
+<g transform="rotate(-90 981.5 650.7)"><rect x="929.5" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="981.5" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.14</text></g>
+<circle cx="1042.5" cy="546.7" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1042.5" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1042.5" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B13</text>
+<g transform="rotate(-90 1042.5 650.7)"><rect x="990.5" y="634.7" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="1042.5" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.13</text></g>
+<circle cx="1103.4" cy="546.7" r="19.2" fill="#c62828" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1103.4" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1103.4" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B14</text>
+<g transform="rotate(-90 1103.4 650.7)"><rect x="1051.4" y="634.7" width="104.0" height="32.0" rx="5" fill="#c62828"/><text x="1103.4" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">3V3</text></g>
+<circle cx="1164.4" cy="546.7" r="19.2" fill="#222222" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1164.4" cy="546.7" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1164.4" y="587.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">B15</text>
+<g transform="rotate(-90 1164.4 650.7)"><rect x="1112.4" y="634.7" width="104.0" height="32.0" rx="5" fill="#222222"/><text x="1164.4" y="657.6" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">GND</text></g>
+<circle cx="1225.4" cy="181.0" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1225.4" cy="181.0" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1259.4" y="186.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">R1</text>
+<g><rect x="1285.4" y="165.0" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="1337.4" y="187.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.29</text></g>
+<circle cx="1225.4" cy="241.9" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1225.4" cy="241.9" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1259.4" y="246.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">R2</text>
+<g><rect x="1285.4" y="225.9" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="1337.4" y="248.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.07</text></g>
+<circle cx="1225.4" cy="302.9" r="19.2" fill="#222222" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1225.4" cy="302.9" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1259.4" y="307.9" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">R3</text>
+<g><rect x="1285.4" y="286.9" width="104.0" height="32.0" rx="5" fill="#222222"/><text x="1337.4" y="309.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">GND</text></g>
+<circle cx="1225.4" cy="363.8" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1225.4" cy="363.8" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1259.4" y="368.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">R4</text>
+<g><rect x="1285.4" y="347.8" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="1337.4" y="370.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P1.09</text></g>
+<circle cx="1225.4" cy="424.8" r="19.2" fill="#1f5fbf" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1225.4" cy="424.8" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1259.4" y="429.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">R5</text>
+<g><rect x="1285.4" y="408.8" width="104.0" height="32.0" rx="5" fill="#1f5fbf"/><text x="1337.4" y="431.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">P0.11</text></g>
+<circle cx="1225.4" cy="485.8" r="19.2" fill="#e07b00" stroke="#ffffff" stroke-width="2" clip-path="url(#board)"/>
+<circle cx="1225.4" cy="485.8" r="12.0" fill="#ffffff" clip-path="url(#board)"/>
+<text x="1259.4" y="490.8" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="15" fill="#555" text-anchor="middle">R6</text>
+<g><rect x="1285.4" y="469.8" width="104.0" height="32.0" rx="5" fill="#e07b00"/><text x="1337.4" y="492.7" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">BAT+</text></g>
+<rect x="50" y="786" width="26" height="22" rx="4" fill="#1f5fbf"/>
+<text x="84.0" y="804.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" fill="#222" text-anchor="start">GPIO（20 本）</text>
+<rect x="280" y="786" width="26" height="22" rx="4" fill="#222222"/>
+<text x="314.0" y="804.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" fill="#222" text-anchor="start">GND</text>
+<rect x="391" y="786" width="26" height="22" rx="4" fill="#c62828"/>
+<text x="425.0" y="804.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" fill="#222" text-anchor="start">3.3 V 出力</text>
+<rect x="587" y="786" width="26" height="22" rx="4" fill="#e07b00"/>
+<text x="621.0" y="804.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" fill="#222" text-anchor="start">電池入力 BAT+（1 本または 2 本直列）</text>
+<rect x="1106" y="786" width="26" height="22" rx="4" fill="#6a3fb5"/>
+<text x="1140.0" y="804.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" fill="#222" text-anchor="start">リセット（nRESET）</text>
+<text x="50.0" y="844.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" font-weight="bold" fill="#1d7a3a" text-anchor="start">AINx</text>
+<text x="104.0" y="844.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" fill="#222" text-anchor="start">＝ アナログ入力にも使えるピン（SAADC）</text>
+<circle cx="570" cy="837" r="11" fill="none" stroke="#7a4a00" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="590.0" y="844.0" font-family="Hiragino Sans, 'Noto Sans JP', sans-serif" font-size="18" fill="#222" text-anchor="start">＝ 裏面の丸パッド（Ø1.5 mm。SWD 書き込みの J2 と VBUS 取り出しの TP1）</text>
+</svg>

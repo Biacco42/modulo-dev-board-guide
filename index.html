@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>modulo dev board 利用ガイド｜nRF5340 × ZMK の自作キーボード用ワイヤレス開発ボード</title>
+<meta name="description" content="nRF5340 を載せた自作キーボード用の Bluetooth 開発ボード「modulo dev board」の利用ガイド。ピン配置、パッドの寸法図、電源と電池、ZMK の設定、書き込み方法をまとめています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="modulo dev board 利用ガイド">
+<meta property="og:description" content="キーボード基板に、ワイヤレスを直付け。nRF5340 × ZMK の小さな開発ボードの使い方と寸法図。">
+<meta property="og:image" content="https://biacco42.github.io/modulo-dev-board-guide/img/hero.jpg">
+<meta property="og:url" content="https://biacco42.github.io/modulo-dev-board-guide/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4a37'/%3E%3Cg fill='%23d9a400'%3E%3Crect x='5' y='22' width='5' height='6'/%3E%3Crect x='13.5' y='22' width='5' height='6'/%3E%3Crect x='22' y='22' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">自作キーボードのための Bluetooth 開発ボード</p>
+      <h1>modulo dev board</h1>
+      <p class="tagline"><span>キーボード基板に、</span><span>ワイヤレスを直付け。</span></p>
+      <p class="pitch">デュアルコアの nRF5340、ファイルをコピーするだけの書き込み、ニッケル水素・アルカリ電池で動く電源回路。ワイヤレスキーボードに必要なものを、40.64 × 17.78 mm に収めました。</p>
+      <p class="cta"><a class="btn gold" href="#footprint">パッドの寸法図を見る</a><a class="btn" href="#zmk">ZMK で使ってみる</a></p>
+    </div>
+    <figure>
+      <img src="img/hero.jpg" width="1740" height="980" alt="modulo dev board を斜め上から見た 3D 表示。下辺と左右の辺に金色の端面スルーホールが並ぶ">
+      <figcaption>3D 表示（無線モジュールと LED は省略）</figcaption>
+    </figure>
+    <ul class="chips">
+      <li><b>nRF5340</b> デュアルコア</li><li><b>Bluetooth LE</b></li><li><b>技適</b> 取得済みモジュール</li><li><b>ZMK</b> 専用モジュールあり</li><li><b>UF2</b> 書き込み</li><li><b>USB Type-C</b></li><li><b>電池</b> 1 本・2 本</li><li><b>GPIO</b> 20 本</li><li><b>端面スルーホール</b> 26 個</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="目次">
+  <details open>
+    <summary>目次</summary>
+    <ol>
+      <li><a href="#about">このボードでできること</a></li>
+      <li><a href="#features">特徴</a></li>
+      <li><a href="#spec">主な仕様</a></li>
+      <li><a href="#pinout">ピン配置</a></li>
+      <li><a href="#footprint">寸法図とフットプリント</a></li>
+      <li><a href="#design">キーボード基板の設計</a></li>
+      <li><a href="#power">電源と電池</a></li>
+      <li><a href="#zmk">ZMK で使う</a></li>
+      <li><a href="#flash">書き込みと LED</a></li>
+      <li><a href="#breadboard">ブレッドボードで使う</a></li>
+      <li><a href="#advanced">Zephyr・ボード定義・SWD</a></li>
+      <li><a href="#trouble">困ったときは</a></li>
+      <li><a href="#dont">してはいけないこと</a></li>
+      <li><a href="#links">リンク</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+
+<section id="about">
+  <h2><span>1</span>このボードでできること</h2>
+  <div class="cando">
+    <div><b>ワイヤレスキーボードを作る</b>ZMK で Bluetooth のキーボードを作れます。USB でつなげば有線キーボードとしても使えます。</div>
+    <div><b>分割キーボードを作る</b>左右それぞれにボードを載せ、左右を Bluetooth でつなげます（ZMK の分割機能）。</div>
+    <div><b>電池で動かす</b>ニッケル水素電池・アルカリ電池の 1 本または 2 本で動きます。リチウムイオン電池も充電回路も要りません。</div>
+    <div><b>いろいろな部品をつなぐ</b>GPIO 20 本（うちアナログ入力 3 本）で、OLED、ロータリーエンコーダ、ジョイスティック、フルカラー LED などをつなげます。</div>
+    <div><b>薄く組み込む</b>端面スルーホールで、キーボード基板に直接はんだ付け。ピンヘッダもソケットも要りません。</div>
+    <div><b>ブレッドボードで試す</b>ピンヘッダを付ければブレッドボードに挿せます。Zephyr のアプリ開発にも使えます。</div>
+  </div>
+  <p class="note">このガイドの対象は modulo dev board Rev 1.0 です。基板に「Rev 0.3」と書かれたボードも、寸法・ピン配置・使い方は同じです。</p>
+</section>
+
+<section id="features">
+  <h2><span>2</span>特徴</h2>
+  <div class="cards">
+    <article><h3>デュアルコアの nRF5340<i>CPU</i></h3><p>Cortex-M33 を 2 つ搭載。<strong>キーボードの処理（128 MHz）と Bluetooth の処理（64 MHz）を別々のコア</strong>で動かします。自作キーボードで広く使われている nRF52840 と比べて、アプリ側のクロックと RAM（512 KB）は 2 倍です。</p></article>
+    <article><h3>コピーするだけで書き込み<i>UF2</i></h3><p>リセットスイッチを 2 回押すと <code>MODULOBOOT</code> ドライブが現れます。<strong>.uf2 ファイルをコピーすれば書き込み完了</strong>。書き込み機は要りません。ブートローダは書き込み済みで、2 つのコアを 1 つのファイルでまとめて更新できます。</p></article>
+    <article><h3>電池の逆挿しに備えた保護<i>保護</i></h3><p>電池の入口に<strong>逆接保護回路</strong>を入れました。＋と−を逆につないでも電流は流れません。MOSFET を使っているので電圧の損失が小さく、電池 1 本でも無駄なく使えます。</p></article>
+    <article><h3>USB と電池を自動で切り替え<i>電源</i></h3><p>USB をつなぐと USB が優先され、抜くと電池に切り替わります。逆流しないので、<strong>電池を入れたまま USB をつないで大丈夫</strong>です。ファームウェアの設定は要りません。</p></article>
+    <article><h3>電池 1 本でも 2 本でも<i>電池</i></h3><p>昇圧回路で 3.3 V を作るので、ニッケル水素・アルカリ電池を<strong> 1 本でも 2 本直列でも</strong>使えます。ZMK で残量の表示と過放電の防止ができます。</p></article>
+    <article><h3>基板に直接はんだ付け<i>実装</i></h3><p>26 個の端面スルーホールは<strong>すべて 2.54 mm グリッド上</strong>。裏面に部品や突起はなく、ビアもレジストで覆ってあります。短辺の 17.78 mm は Pro Micro と同じ幅です。</p></article>
+    <article><h3>GPIO 20 本を自由に割り当て<i>拡張</i></h3><p><strong>I2C・SPI・UART・PWM をどの GPIO にも</strong>割り当てられます。アナログ入力は 3 本。ZMK では、ピンを <code>B4</code> や <code>L2</code> のようなパッド名で指定できます。</p></article>
+    <article><h3>色で状態が分かる LED<i>表示</i></h3><p>起動、Bluetooth の接続待ちと接続、電池残量の低下を<strong>フルカラー LED の色で表示</strong>します。書き込みモードの状態もひと目で分かります。</p></article>
+  </div>
+</section>
+
+<section id="spec">
+  <h2><span>3</span>主な仕様</h2>
+  <div class="scroll"><table class="kv">
+    <tr><th>無線モジュール</th><td>Raytac MDBT53-1M（Nordic nRF5340、チップアンテナと 32 MHz 水晶を内蔵）</td></tr>
+    <tr><th>CPU</th><td>アプリコア: Arm Cortex-M33 128 MHz（Flash 1 MB、RAM 512 KB）<br>ネットワークコア: Arm Cortex-M33 64 MHz（Flash 256 KB、RAM 64 KB）</td></tr>
+    <tr><th>無線・技適</th><td>Bluetooth LE。工事設計認証を取得済みのモジュールを搭載（認証番号 201-210873）</td></tr>
+    <tr><th>外形</th><td>40.64 × 17.78 mm、基板の厚さ 1.6 mm。部品は表面だけ</td></tr>
+    <tr><th>外周の端子</th><td>端面スルーホール 26 個（2.54 mm ピッチ）: GPIO 20、GND 3、3.3 V 出力 1、電池入力 BAT+ 1、RESET 1</td></tr>
+    <tr><th>裏面の端子</th><td>SWD パッド 4 個（3V3、SWDIO、SWCLK、GND）、VBUS パッド 1 個（5 V 出力）</td></tr>
+    <tr><th>電源</th><td>USB Type-C（5 V。C-C ケーブルでも給電可）、またはニッケル水素・アルカリ電池の 1 本か 2 本直列</td></tr>
+    <tr><th>システム電圧</th><td>3.3 V（GPIO も 3.3 V 系。5 V は加えられません）</td></tr>
+    <tr><th>USB</th><td>USB 2.0 Full Speed（デバイス専用）。ESD 保護あり</td></tr>
+    <tr><th>基板上の部品</th><td>フルカラー LED（WS2812B）、リセットスイッチ、32.768 kHz 水晶、電池電圧の計測回路</td></tr>
+    <tr><th>基板</th><td>4 層（内層に GND のベタ）</td></tr>
+    <tr><th>ファームウェア</th><td>ZMK（専用モジュール <a href="https://github.com/Biacco42/zmk-component-modulo">zmk-component-modulo</a>）、Zephyr</td></tr>
+  </table></div>
+</section>
+
+<section id="pinout">
+  <h2><span>4</span>ピン配置</h2>
+  <figure class="fig"><div class="scroll"><a href="img/pinout.svg"><img class="wide" src="img/pinout.svg" width="1439" height="862" alt="ピン配置図。左辺 L1〜L5、下辺 B1〜B15、右辺 R1〜R6 の信号名。内容は下の表と同じ"></a></div><figcaption>部品面から見た図。図を押すと拡大できます</figcaption></figure>
+
+  <h3>外周パッド</h3>
+  <p>座標はパッドの中心で、基板の左上が原点、部品面から見た向きです（単位 mm）。「ZMK での指定」は <a href="#zmk">ZMK の設定</a>で使う名前です。</p>
+  <div class="padtables">
+  <div class="scroll"><table class="pads"><caption>左辺（上から）</caption>
+    <thead><tr><th>パッド</th><th>信号</th><th class="n">x</th><th class="n">y</th><th>ZMK での指定・用途</th></tr></thead>
+    <tr><td><b>L1</b></td><td><span class="sig rst">RESET</span></td><td class="n">0.00</td><td class="n">5.08</td><td>リセット</td></tr>
+    <tr><td><b>L2</b></td><td><span class="sig io">P0.24</span></td><td class="n">0.00</td><td class="n">7.62</td><td><code>&amp;modulo_l 2</code></td></tr>
+    <tr><td><b>L3</b></td><td><span class="sig io">P0.18</span></td><td class="n">0.00</td><td class="n">10.16</td><td><code>&amp;modulo_l 3</code></td></tr>
+    <tr><td><b>L4</b></td><td><span class="sig io">P0.07</span> <small>AIN3</small></td><td class="n">0.00</td><td class="n">12.70</td><td><code>&amp;modulo_l 4</code></td></tr>
+    <tr><td><b>L5</b></td><td><span class="sig io">P1.05</span></td><td class="n">0.00</td><td class="n">15.24</td><td><code>&amp;modulo_l 5</code></td></tr>
+  </table></div>
+  <div class="scroll"><table class="pads"><caption>下辺（左から）</caption>
+    <thead><tr><th>パッド</th><th>信号</th><th class="n">x</th><th class="n">y</th><th>ZMK での指定・用途</th></tr></thead>
+    <tr><td><b>B1</b></td><td><span class="sig gnd">GND</span></td><td class="n">2.54</td><td class="n">17.78</td><td>GND</td></tr>
+    <tr><td><b>B2</b></td><td><span class="sig io">P0.17</span></td><td class="n">5.08</td><td class="n">17.78</td><td><code>&amp;modulo_b 2</code></td></tr>
+    <tr><td><b>B3</b></td><td><span class="sig io">P0.16</span></td><td class="n">7.62</td><td class="n">17.78</td><td><code>&amp;modulo_b 3</code></td></tr>
+    <tr><td><b>B4</b></td><td><span class="sig io">P0.14</span></td><td class="n">10.16</td><td class="n">17.78</td><td><code>&amp;modulo_b 4</code></td></tr>
+    <tr><td><b>B5</b></td><td><span class="sig io">P0.08</span></td><td class="n">12.70</td><td class="n">17.78</td><td><code>&amp;modulo_b 5</code></td></tr>
+    <tr><td><b>B6</b></td><td><span class="sig io">P1.03</span></td><td class="n">15.24</td><td class="n">17.78</td><td><code>&amp;modulo_b 6</code></td></tr>
+    <tr><td><b>B7</b></td><td><span class="sig io">P1.02</span></td><td class="n">17.78</td><td class="n">17.78</td><td><code>&amp;modulo_b 7</code></td></tr>
+    <tr><td><b>B8</b></td><td><span class="sig io">P0.06</span> <small>AIN2</small></td><td class="n">20.32</td><td class="n">17.78</td><td><code>&amp;modulo_b 8</code></td></tr>
+    <tr><td><b>B9</b></td><td><span class="sig io">P0.04</span> <small>AIN0</small></td><td class="n">22.86</td><td class="n">17.78</td><td><code>&amp;modulo_b 9</code></td></tr>
+    <tr><td><b>B10</b></td><td><span class="sig io">P1.00</span></td><td class="n">25.40</td><td class="n">17.78</td><td><code>&amp;modulo_b 10</code></td></tr>
+    <tr><td><b>B11</b></td><td><span class="sig io">P1.15</span></td><td class="n">27.94</td><td class="n">17.78</td><td><code>&amp;modulo_b 11</code></td></tr>
+    <tr><td><b>B12</b></td><td><span class="sig io">P1.14</span></td><td class="n">30.48</td><td class="n">17.78</td><td><code>&amp;modulo_b 12</code></td></tr>
+    <tr><td><b>B13</b></td><td><span class="sig io">P1.13</span></td><td class="n">33.02</td><td class="n">17.78</td><td><code>&amp;modulo_b 13</code></td></tr>
+    <tr><td><b>B14</b></td><td><span class="sig v33">3V3</span></td><td class="n">35.56</td><td class="n">17.78</td><td>3.3 V 出力</td></tr>
+    <tr><td><b>B15</b></td><td><span class="sig gnd">GND</span></td><td class="n">38.10</td><td class="n">17.78</td><td>GND</td></tr>
+  </table></div>
+  <div class="scroll"><table class="pads"><caption>右辺（上から）</caption>
+    <thead><tr><th>パッド</th><th>信号</th><th class="n">x</th><th class="n">y</th><th>ZMK での指定・用途</th></tr></thead>
+    <tr><td><b>R1</b></td><td><span class="sig io">P0.29</span></td><td class="n">40.64</td><td class="n">2.54</td><td><code>&amp;modulo_r 1</code></td></tr>
+    <tr><td><b>R2</b></td><td><span class="sig io">P1.07</span></td><td class="n">40.64</td><td class="n">5.08</td><td><code>&amp;modulo_r 2</code></td></tr>
+    <tr><td><b>R3</b></td><td><span class="sig gnd">GND</span></td><td class="n">40.64</td><td class="n">7.62</td><td>GND</td></tr>
+    <tr><td><b>R4</b></td><td><span class="sig io">P1.09</span></td><td class="n">40.64</td><td class="n">10.16</td><td><code>&amp;modulo_r 4</code></td></tr>
+    <tr><td><b>R5</b></td><td><span class="sig io">P0.11</span></td><td class="n">40.64</td><td class="n">12.70</td><td><code>&amp;modulo_r 5</code></td></tr>
+    <tr><td><b>R6</b></td><td><span class="sig bat">BAT+</span></td><td class="n">40.64</td><td class="n">15.24</td><td>電池入力（＋）</td></tr>
+  </table></div>
+  </div>
+  <ul>
+    <li>アナログ入力に使えるのは <b>L4（AIN3）</b>、<b>B8（AIN2）</b>、<b>B9（AIN0）</b>の 3 本です。</li>
+    <li>裏面のシルクのピン名は P を省いた表記です（例: <code>1.13</code> = P1.13）。</li>
+    <li>RESET は内部でプルアップされています。GND につなぐとリセットします。</li>
+  </ul>
+
+  <h3>裏面のパッド</h3>
+  <p>直径 1.5 mm の丸パッドです。座標は<strong>部品面から見た位置</strong>で、裏から見ると左右が反転します。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>パッド</th><th>シルク</th><th class="n">x</th><th class="n">y</th><th>用途</th></tr></thead>
+    <tr><td>3V3</td><td>3V3</td><td class="n">22.86</td><td class="n">7.62</td><td>SWD。デバッガの電圧検出（VTref）用</td></tr>
+    <tr><td>SWDIO</td><td>DIO</td><td class="n">20.32</td><td class="n">7.62</td><td>SWD</td></tr>
+    <tr><td>SWCLK</td><td>CLK</td><td class="n">17.78</td><td class="n">7.62</td><td>SWD</td></tr>
+    <tr><td>GND</td><td>GND</td><td class="n">15.24</td><td class="n">7.62</td><td>SWD</td></tr>
+    <tr><td>VBUS</td><td>VBUS</td><td class="n">26.00</td><td class="n">10.80</td><td>USB をつないでいる間だけ 5 V が出ます。<strong>出力専用</strong></td></tr>
+  </table></div>
+  <figure class="fig"><img src="img/bottom.jpg" width="1500" height="664" loading="lazy" alt="裏面の 3D 表示。中央に SWD パッド 4 個と VBUS パッド、外周に端面スルーホールとピン名"><figcaption>裏面（3D 表示）</figcaption></figure>
+
+  <h3>基板上で使っているピン</h3>
+  <p>次のピンは基板上の部品につながっていて、外周には出ていません。ほかの用途には使わないでください。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>ピン</th><th>接続先</th></tr></thead>
+    <tr><td>P0.00、P0.01</td><td>32.768 kHz 水晶</td></tr>
+    <tr><td>P0.23</td><td>基板上のフルカラー LED（WS2812B）</td></tr>
+    <tr><td>P0.25（AIN4）</td><td>電池電圧の計測（電池電圧の 1/2）</td></tr>
+    <tr><td>P1.04</td><td>電池電圧の計測回路の ON/OFF（H で ON）</td></tr>
+  </table></div>
+</section>
+
+<section id="footprint">
+  <h2><span>5</span>寸法図とフットプリント</h2>
+  <p>キーボード基板にこのボードを載せるための寸法です。<strong>ボードは部品面を上にして重ねる</strong>ので、フットプリントも部品面から見た向き（下の図の向き）のまま作ります。図を押すと拡大でき、SVG として保存もできます。</p>
+
+  <div class="download">
+    <a href="img/dimensions.svg" download>① 外形とパッド（SVG）</a>
+    <a href="img/land-pattern.svg" download>② 推奨ランド（SVG）</a>
+    <a href="img/pad-detail.svg" download>③ 詳細（SVG）</a>
+    <a href="img/keepout.svg" download>④ 銅箔を避ける場所（SVG）</a>
+    <a href="data/pads.csv" download>全パッドの座標（CSV）</a>
+  </div>
+
+  <figure class="fig"><div class="scroll"><a href="img/dimensions.svg"><img class="wide" src="img/dimensions.svg" width="1250" height="735" alt="外形寸法図。幅 40.64、高さ 17.78。左辺は上から 5.08 の位置に L1、以降 2.54 ピッチで L5 まで。下辺は左から 2.54 の位置に B1、以降 2.54 ピッチで B15 まで。右辺は上から 2.54 の位置に R1、以降 2.54 ピッチで R6 まで"></a></div></figure>
+  <figure class="fig"><div class="scroll"><a href="img/land-pattern.svg"><img class="wide" src="img/land-pattern.svg" width="1250" height="745" loading="lazy" alt="推奨ランド図。ランドは幅 1.6、長さ 2.8。ボードの下に 1.3、外側に 1.5 出す"></a></div></figure>
+  <figure class="fig"><div class="scroll"><a href="img/pad-detail.svg"><img class="wide" src="img/pad-detail.svg" width="1250" height="610" loading="lazy" alt="パッドの詳細図。ボード裏面のパッドは幅 1.6、奥行 1.2、半円の穴は直径 1.0。推奨ランドは幅 1.6、長さ 2.8、隣との隙間 0.94"></a></div></figure>
+  <figure class="fig"><div class="scroll"><a href="img/keepout.svg"><img class="wide" src="img/keepout.svg" width="1250" height="730" loading="lazy" alt="銅箔を避ける場所の図。アンテナの下 x 0〜27.94、y 0〜3.7、SWD パッド、VBUS パッド、USB Type-C の固定脚 4 か所"></a></div></figure>
+
+  <h3>推奨ランドの座標</h3>
+  <p>原点はボードの左上の角、単位は mm です。基板 CAD にはこの表の値をそのまま入力できます。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>辺</th><th>ランドの中心 x</th><th>ランドの中心 y</th><th>大きさ（x × y）</th></tr></thead>
+    <tr><td>左 L1〜L5</td><td>−0.10</td><td>5.08、7.62、10.16、12.70、15.24</td><td>2.8 × 1.6</td></tr>
+    <tr><td>下 B1〜B15</td><td>2.54 から 2.54 おきに 38.10 まで</td><td>17.88</td><td>1.6 × 2.8</td></tr>
+    <tr><td>右 R1〜R6</td><td>40.74</td><td>2.54、5.08、7.62、10.16、12.70、15.24</td><td>2.8 × 1.6</td></tr>
+  </table></div>
+  <div class="box">
+    <h4>KiCad を使う場合</h4>
+    <p>同じ寸法の KiCad 用フットプリントが、このボードを使うキーボード「modulo meishi 3」のリポジトリにあります: <a href="https://github.com/Biacco42/modulo-meishi-3/blob/main/modulo-meishi-3/lib/modulo-meishi-3.pretty/modulo-dev-board_Rev1.0.kicad_mod">modulo-dev-board_Rev1.0.kicad_mod</a>。SWD 用の窓（図④の青い破線）が基板の切り欠きとして入っているので、不要な場合は Edge.Cuts の線を消してください。</p>
+  </div>
+</section>
+
+<section id="design">
+  <h2><span>6</span>キーボード基板の設計</h2>
+  <h3>置き方</h3>
+  <ul>
+    <li>USB Type-C とアンテナはどちらも上辺にあります。<strong>上辺をケースの外側に向けて</strong>配置します。</li>
+    <li>ケースやプレートの金属は、アンテナからできるだけ離します。</li>
+    <li>裏面は平らなので、基板にぴったり重ねられます。</li>
+  </ul>
+  <h3>銅箔を避ける場所（図④）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>場所</th><th>範囲（mm）</th><th>守ること</th></tr></thead>
+    <tr><td>アンテナの下</td><td>x 0〜27.94、y 0〜3.7<br>できれば上辺の外側も</td><td>全層で GND ベタ・配線・部品を置かない（通信距離が落ちるため）</td></tr>
+    <tr><td>SWD パッドの真下</td><td>y 7.62、x 15.24／17.78／20.32／22.86（Ø1.5）</td><td>露出した銅を置かない（ショートするため）</td></tr>
+    <tr><td>VBUS パッドの真下</td><td>(26.00, 10.80)（Ø1.5）</td><td>同上</td></tr>
+    <tr><td>USB Type-C の固定脚の真下</td><td>x 29.02／37.66、y 2.60／6.78 の 4 か所</td><td>同上。固定脚は GND につながっています。裏へは突き出しません。</td></tr>
+  </table></div>
+  <p>レジストで覆われた配線は、アンテナの下を除いて、ボードの下を通せます。</p>
+  <h3>配線</h3>
+  <ul>
+    <li><b>キーマトリクス</b>: 外周の GPIO 20 本から自由に選べます。</li>
+    <li><b>アナログ入力</b>: B9（AIN0）、B8（AIN2）、L4（AIN3）。3.3 V を超えないようにします。</li>
+    <li><b>リセットボタン</b>: L1（RESET）と GND の間に付けます。</li>
+    <li><b>外付けのフルカラー LED</b>: どの GPIO からでも駆動できます。電源は 3V3 から取ります。USB のときだけ光ればよい場合は、裏面の VBUS パッド（5 V）も使えます。</li>
+    <li><b>電源スイッチ</b>: 基板にはないので、必要なら電池の＋と R6（BAT+）の間に入れます。</li>
+  </ul>
+  <h3>実装後も SWD を使いたい場合</h3>
+  <p>普段の書き込みは USB でできるので、SWD は使わなくてもかまいません。使いたい場合は次のどちらかにします。</p>
+  <ul>
+    <li><b>窓を開ける</b>: SWD パッドの真下に 10.7 × 3.5 mm の窓（x 13.7〜24.4、y 5.9〜9.4、角 R1.0）を開け、裏からポゴピンを当てます。</li>
+    <li><b>パッドでつなぐ</b>: 真下に同じ配置の Ø1.5 mm パッドを置き、リフローやホットエアではんだ付けして、テストパッドへ引き出します。</li>
+  </ul>
+</section>
+
+<section id="power">
+  <h2><span>7</span>電源と電池</h2>
+  <div class="two">
+    <div>
+      <h3>電池のつなぎ方</h3>
+      <ul>
+        <li>＋を <strong>R6（BAT+）</strong>、−を <strong>GND</strong>（B1、B15、R3 のどれか）につなぎます。1 本でも 2 本直列でも同じパッドです。</li>
+        <li>使えるのは<strong>ニッケル水素電池とアルカリ電池</strong>だけです。</li>
+        <li>充電する回路はありません。充電は充電器で行います。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>給電元の切り替え</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>つないでいるもの</th><th>給電元</th></tr></thead>
+        <tr><td>USB だけ</td><td>USB</td></tr>
+        <tr><td>電池だけ</td><td>電池（昇圧して 3.3 V）</td></tr>
+        <tr><td>USB と電池</td><td>USB（自動で優先）</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <h3>ZMK での電池の設定（電池を使う場合は必須）</h3>
+  <p>シールドに、電池全体の満充電の電圧と、電源を切る電圧（カットオフ）を書きます。<strong>書かないと電池では動きません。</strong></p>
+<pre><code><em>&amp;modulo_battery</em> {
+    full-millivolt = &lt;2600&gt;;    <span>/* 2 本直列の場合 */</span>
+    cutoff-millivolt = &lt;2000&gt;;
+};</code></pre>
+  <div class="scroll"><table>
+    <thead><tr><th>電池</th><th class="n">full-millivolt</th><th class="n">cutoff-millivolt</th></tr></thead>
+    <tr><td>1 本</td><td class="n">1300</td><td class="n">1000</td></tr>
+    <tr><td>2 本直列</td><td class="n">2600</td><td class="n">2000</td></tr>
+  </table></div>
+  <ul>
+    <li>残量（%）は、カットオフの電圧を 0 %、満充電の電圧を 100 % とした目安です。</li>
+    <li>電圧がカットオフを下回ると、過放電を防ぐために電源を切ります。USB をつないでいる間は切りません。</li>
+    <li>電池の本数は自動では判別しません。必ず使う本数に合わせて書いてください。</li>
+  </ul>
+  <h3>3.3 V の供給能力</h3>
+  <div class="scroll"><table class="kv">
+    <tr><th>USB のとき</th><td>1 A クラスの LDO。ボード自身と、3V3（B14）につないだ部品で分け合います</td></tr>
+    <tr><th>電池のとき</th><td>電池 1 本（1.0 V）で約 230 mA が上限の目安です。外付けの部品は、電池 1 本で電圧が下がったときを基準に見積もってください</td></tr>
+  </table></div>
+  <div class="box warn">
+    <h4>電池と電源の注意</h4>
+    <ul>
+      <li><strong>カットオフで電源が切れたら、電池を外すか交換してください。</strong>電源が切れたあとも数 µA が流れ続けるので、つないだまま数か月置くと過放電になります。</li>
+      <li>リチウムイオン電池など、ニッケル水素・アルカリ以外の電池はつながないでください。</li>
+      <li>USB Type-C に 6 V を超える電源をつながないでください。</li>
+      <li>裏面の VBUS パッドから電源を入れないでください。USB のホストへ逆流します。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="zmk">
+  <h2><span>8</span>ZMK で使う</h2>
+  <p>ボード定義、電池と LED の処理、ビルド用のワークフローをまとめた <a href="https://github.com/Biacco42/zmk-component-modulo">zmk-component-modulo</a> を公開しています。いつもの zmk-config に数行足せば、GitHub 上でビルドできます。初めての場合は、<a href="https://zmk.dev/docs/user-setup">ZMK のドキュメント</a>の手順で zmk-config を作ってから始めてください。</p>
+  <ol class="steps">
+    <li><h4><code>config/west.yml</code> にモジュールを追加する</h4>
+<pre><code>manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+<em>    - name: biacco42
+      url-base: https://github.com/Biacco42</em>
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: main
+      import: app/west.yml
+<em>    - name: zmk-component-modulo
+      remote: biacco42
+      revision: v1.0.0</em>
+  self:
+    path: config</code></pre>
+      <p>ZMK は <code>main</code> を使います。v0.3 以前では使えません。</p></li>
+    <li><h4><code>build.yaml</code> でボードを指定する</h4>
+<pre><code>include:
+  - board: <em>modulo_dev_board/nrf5340/cpuapp/zmk</em>
+    shield: my_keyboard</code></pre></li>
+    <li><h4><code>.github/workflows/build.yml</code> でモジュールのワークフローを使う</h4>
+<pre><code>jobs:
+  build:
+    uses: <em>Biacco42/zmk-component-modulo/.github/workflows/build-user-config.yml@v1.0.0</em></code></pre>
+      <p><strong>ZMK 標準のワークフローで作ったファームウェアでは、Bluetooth が動きません。</strong>このボードでは、Bluetooth を担当するもう 1 つのコアのファームウェアも UF2 に入れる必要があるためです。バージョンを上げるときは、<code>west.yml</code> と <code>build.yml</code> の <code>v1.0.0</code> を両方とも変えます。</p></li>
+    <li><h4>シールドでパッドを指定する</h4>
+<pre><code>col-gpios = &lt;<em>&amp;modulo_b 4</em> GPIO_ACTIVE_HIGH&gt;;                     <span>/* パッド B4 */</span>
+row-gpios = &lt;<em>&amp;modulo_l 2</em> (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)&gt;;  <span>/* パッド L2 */</span></code></pre>
+      <p>左辺は <code>&amp;modulo_l</code>、下辺は <code>&amp;modulo_b</code>、右辺は <code>&amp;modulo_r</code>。番号はパッド名と同じです。I2C・SPI・UART は 0〜3 番を使えますが、同じ番号のものは同時に使えません（例: <code>i2c0</code> と <code>uart0</code>）。電池を使う場合は、<a href="#power">電池の設定</a>も書きます。</p></li>
+    <li><h4>push してビルドし、UF2 を取り出す</h4>
+      <p>GitHub に push すると Actions でビルドが始まります。終わったら、実行結果の Artifacts から <code>firmware</code> をダウンロードし、中の <code>.uf2</code> ファイルを次の手順で書き込みます。</p></li>
+  </ol>
+</section>
+
+<section id="flash">
+  <h2><span>9</span>書き込みと LED</h2>
+  <ol class="steps">
+    <li><h4>USB でパソコンにつなぐ</h4><p>データ通信ができる USB ケーブルを使います。</p></li>
+    <li><h4>リセットスイッチを 2 回押す</h4><p>1 回押すと LED が<strong>紫</strong>に光ります。光っている間（約 0.5 秒）に 2 回目を押すと <code>MODULOBOOT</code> ドライブが現れ、LED が緑になります。キーマップに割り当てた <code>&amp;bootloader</code> でも同じです。</p></li>
+    <li><h4>UF2 ファイルをコピーする</h4><p>書き込みが終わると自動で再起動します。LED が点滅している間は USB を抜かないでください。</p></li>
+  </ol>
+  <div class="two">
+    <div><div class="scroll"><table>
+      <thead><tr><th colspan="2">書き込みモードの LED</th></tr></thead>
+      <tr><td><i class="led" style="background:#9b4fd1"></i>紫</td><td>2 回目のリセットを待っている</td></tr>
+      <tr><td><i class="led" style="background:#36b24a"></i>緑</td><td>書き込みできる</td></tr>
+      <tr><td><i class="led" style="background:#f2d23c"></i>黄</td><td>USB がつながっていない</td></tr>
+      <tr><td><i class="led" style="background:#f08a24"></i><i class="led" style="background:#3c7be0"></i>点滅</td><td>書き込み中（オレンジ → 青）</td></tr>
+      <tr><td><i class="led" style="background:#e0352b"></i>速い点滅</td><td>書き込みに失敗した</td></tr>
+    </table></div></div>
+    <div><div class="scroll"><table>
+      <thead><tr><th colspan="2">ZMK の動作中の LED</th></tr></thead>
+      <tr><td><i class="led" style="background:#fff"></i>白（数秒）</td><td>起動した</td></tr>
+      <tr><td><i class="led" style="background:#5cc8e8"></i>水色の点滅</td><td>Bluetooth の接続待ち</td></tr>
+      <tr><td><i class="led" style="background:#5cc8e8"></i>水色（数秒）</td><td>Bluetooth がつながった</td></tr>
+      <tr><td><i class="led" style="background:#f08a24"></i>30 秒ごと</td><td>電池の残量が 20 % 未満</td></tr>
+    </table></div></div>
+  </div>
+  <p>基板の LED は状態の表示専用で、ZMK のアンダーグローには使えません。明るさは <code>CONFIG_MODULO_INDICATOR_BRIGHTNESS</code>（1〜100）で変えられます。接続待ちの点滅は電池を使うので、電池を使うキーボードでは <code>CONFIG_ZMK_SLEEP=y</code> をおすすめします。</p>
+</section>
+
+<section id="breadboard">
+  <h2><span>10</span>ブレッドボードで使う</h2>
+  <p>外周パッドにピンヘッダをはんだ付けすると、ブレッドボードに挿せます。ピンヘッダを付けたボードは、キーボード基板への直付けには使えなくなります。</p>
+  <p>基板の上辺をブレッドボードの c 行に合わせると、下辺は h 行に入ります。左右の辺のパッドは、ブレッドボードの中でつながる組み合わせがあるので、どちらか一方だけに付けます。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>パッド</th><th>行</th><th>挿せるか</th></tr></thead>
+    <tr><td>B1〜B15</td><td>h</td><td>すべて挿せる</td></tr>
+    <tr><td>L1（RESET）</td><td>e</td><td>挿せる</td></tr>
+    <tr><td>L4、L5</td><td>f、g</td><td>どちらか一方だけ</td></tr>
+    <tr><td>R1、R2</td><td>d、e</td><td>どちらか一方だけ</td></tr>
+    <tr><td>R5、R6（BAT+）</td><td>f、g</td><td>どちらか一方だけ</td></tr>
+    <tr><td>L2、L3、R3、R4</td><td>中央の溝</td><td>挿せない（ピンを付けない）</td></tr>
+  </table></div>
+  <p>同時に挿せるのは最大 19 本です。たとえば B1〜B15、L1、L4、R1、R6 に付けると、GPIO 14 本と電池が使えます。</p>
+</section>
+
+<section id="advanced">
+  <h2><span>11</span>Zephyr・ボード定義・SWD</h2>
+  <p>ZMK のキーボードを作るだけなら、この章は読まなくてかまいません。</p>
+  <h3>Zephyr のアプリを作る</h3>
+  <p>ボードに <code>modulo_dev_board/nrf5340/cpuapp</code> を指定します。コンソールは USB を使います。</p>
+<pre><code>west build -b <em>modulo_dev_board/nrf5340/cpuapp</em> -S cdc-acm-console zephyr/samples/hello_world -- \
+  -DZEPHYR_EXTRA_MODULES=&lt;zmk-component-modulo のディレクトリ&gt;</code></pre>
+  <h3>手元で ZMK をビルドする</h3>
+  <p>ZMK の dev container で、zmk-component-modulo の <code>scripts/build-uf2.sh -s &lt;シールド&gt; -c &lt;config ディレクトリ&gt;</code> を実行すると UF2 ができます。詳しくは <a href="https://github.com/Biacco42/zmk-component-modulo#readme">README</a> を見てください。</p>
+  <h3>ボード定義を自分で書く場合の要点</h3>
+  <p>zmk-component-modulo のボード定義は、次の項目にすべて対応しています。</p>
+  <div class="scroll"><table class="kv">
+    <tr><th>32.768 kHz 水晶</th><td>P0.00／P0.01 に接続。外付けの負荷容量はないので、<code>&amp;lfxo</code> の内蔵容量を 7 pF にします</td></tr>
+    <tr><th>DC/DC</th><td><code>&amp;vregmain</code> と <code>&amp;vregradio</code> は DC/DC モードで使えます（インダクタ実装済み）。<strong><code>&amp;vregh</code> の DC/DC は有効にしないでください</strong>（インダクタがありません）</td></tr>
+    <tr><th>電源モード</th><td>通常電圧モード（VDD = VDDH = 3.3 V）</td></tr>
+    <tr><th>Bluetooth</th><td>ネットワークコアに Zephyr の <code>hci_ipc</code> を入れ、アプリコアから IPC 経由で使います</td></tr>
+    <tr><th>電池電圧</th><td>P0.25（AIN4）に電池電圧の 1/2。P1.04 を H にして約 60 ms 待ってから測り、測り終えたら L に戻します</td></tr>
+    <tr><th>LED</th><td>P0.23 に WS2812B が 1 個（GRB 順）。電源は常に入っています。使わないときは P0.23 を L に保ちます</td></tr>
+    <tr><th>シリアル</th><td>UARTE／SPIM／SPIS／TWIM／TWIS の 0〜3 番は、同じ番号どうしで回路を共有します</td></tr>
+    <tr><th>ログ</th><td>USB CDC ACM か RTT。SWO のピンはありません</td></tr>
+  </table></div>
+  <h3>ブートローダとの取り決め</h3>
+  <div class="scroll"><table class="kv">
+    <tr><th>アプリコアのアプリ</th><td><code>0x00010000</code>〜<code>0x000BFFFF</code>（704 KB。設定の保存領域を含む）</td></tr>
+    <tr><th>アプリコアの RAM</th><td><code>0x20002000</code>〜<code>0x2006FFFF</code>（440 KB）</td></tr>
+    <tr><th>ネットワークコアのアプリ</th><td><code>0x01004000</code>〜<code>0x0103FFFF</code>（240 KB）</td></tr>
+    <tr><th>UF2</th><td>ファミリー ID は <code>0xf795f387</code>、アドレスは絶対アドレス。ブロック番号はファイル全体で通し番号にします</td></tr>
+    <tr><th>アプリから書き込みモードに入る</th><td><code>GPREGRET[0]</code> に <code>0x57</code> を書いてソフトリセットします。<code>GPREGRET[1]</code> は使わないでください</td></tr>
+  </table></div>
+  <h3>SWD でデバッグする</h3>
+  <ol>
+    <li>USB か電池で給電します。SWD の 3V3 からは給電できません。</li>
+    <li>裏面の SWD パッドにポゴピンを当てます。裏から見て左から 3V3、SWDIO、SWCLK、GND の順です（2.54 mm ピッチ）。</li>
+    <li>デバッガからリセットする場合は、L1（RESET）にも線をつなぎます。</li>
+  </ol>
+  <div class="box warn">
+    <h4>全消去（recover）をしないでください</h4>
+    <p>全消去やチップ消去をすると、ブートローダも消えて、USB からの書き込みができなくなります。SWD で書き込むときも、上の表のアプリの領域だけを使ってください。</p>
+  </div>
+</section>
+
+<section id="trouble">
+  <h2><span>12</span>困ったときは</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>症状</th><th>確かめること</th></tr></thead>
+    <tr><td><code>MODULOBOOT</code> ドライブが出ない</td><td>LED が紫の間に 2 回目のリセットを押しているか。USB ケーブルがデータ通信に対応しているか。</td></tr>
+    <tr><td>USB では動くが Bluetooth が動かない</td><td>ワークフローに <code>build-user-config.yml</code>（zmk-component-modulo のもの）を使っているか（<a href="#zmk">8 章</a>の手順 3）。</td></tr>
+    <tr><td>電池だけでは起動しない</td><td>シールドに電池の設定を書いたか（<a href="#power">7 章</a>）。電池の電圧がカットオフを下回っていないか。電池の向き（＋が R6）。</td></tr>
+    <tr><td>LED が赤で速く点滅する</td><td>書き込みに失敗しています。このボード用にビルドした UF2 か確かめて、もう一度コピーします。</td></tr>
+    <tr><td>反応しなくなった</td><td>リセットスイッチを押すか、USB と電池を外してつなぎ直します。</td></tr>
+  </table></div>
+</section>
+
+<section id="dont">
+  <h2><span>13</span>してはいけないこと</h2>
+  <ul class="dont">
+    <li>アンテナの下のキーボード基板側に、GND ベタ・配線・部品を置く。</li>
+    <li>無線モジュールのシールドやアンテナを改造する（技適の対象外になります）。</li>
+    <li>GPIO・アナログ入力に 3.3 V を超える電圧を加える。</li>
+    <li>USB Type-C に 6 V を超える電源をつなぐ。</li>
+    <li>裏面の VBUS パッドから電源を入れる。</li>
+    <li>ニッケル水素・アルカリ以外の電池をつなぐ。</li>
+    <li>カットオフで電源が切れたあと、電池をつないだまま放置する。</li>
+    <li>SWD で全消去（recover）をする。</li>
+  </ul>
+</section>
+
+<section id="links">
+  <h2><span>14</span>リンク</h2>
+  <ul>
+    <li><a href="https://github.com/Biacco42/zmk-component-modulo">zmk-component-modulo</a>: ZMK のボード定義、ワークフロー、詳しい使い方</li>
+    <li><a href="https://github.com/Biacco42/modulo-meishi-3">modulo meishi 3</a>: このボードを使うキーボードの設計データ（KiCad）</li>
+    <li><a href="https://zmk.dev/docs">ZMK のドキュメント</a></li>
+    <li><a href="https://github.com/Biacco42/modulo-dev-board-guide">このガイドのリポジトリ</a></li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<footer>modulo dev board 利用ガイド（Rev 1.0）　第 1 版　2026-12-29</footer>
+</body>
+</html>
