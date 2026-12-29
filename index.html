@@ -313,10 +313,10 @@
       import: app/west.yml
 <em>    - name: zmk-component-modulo
       remote: biacco42
-      revision: v1.0.0</em>
+      revision: v1.0.1</em>
   self:
     path: config</code></pre>
-      <p>ZMK は、zmk-component-modulo v1.0.0 でビルドを確認したコミット（2026-11-28 の <code>main</code>）に固定しています。<code>main</code> と書くと、ZMK 側の変更で急にビルドできなくなることがあります。v0.3 以前の ZMK では使えません。</p></li>
+      <p>ZMK は、zmk-component-modulo v1.0.1 でビルドを確認したコミット（2026-11-28 の <code>main</code>）に固定しています。<code>main</code> と書くと、ZMK 側の変更で急にビルドできなくなることがあります。v0.3 以前の ZMK では使えません。</p></li>
     <li><h4><code>build.yaml</code> でボードを指定する</h4>
 <pre><code>include:
   - board: <em>modulo_dev_board/nrf5340/cpuapp/zmk</em>
@@ -324,8 +324,8 @@
     <li><h4><code>.github/workflows/build.yml</code> でモジュールのワークフローを使う</h4>
 <pre><code>jobs:
   build:
-    uses: <em>Biacco42/zmk-component-modulo/.github/workflows/build-user-config.yml@v1.0.0</em></code></pre>
-      <p><strong>ZMK 標準のワークフローで作ったファームウェアでは、Bluetooth が動きません。</strong>このボードでは、Bluetooth を担当するもう 1 つのコアのファームウェアも UF2 に入れる必要があるためです。バージョンを上げるときは、<code>west.yml</code> と <code>build.yml</code> の <code>v1.0.0</code> を両方とも変えます。</p></li>
+    uses: <em>Biacco42/zmk-component-modulo/.github/workflows/build-user-config.yml@v1.0.1</em></code></pre>
+      <p><strong>ZMK 標準のワークフローで作ったファームウェアでは、Bluetooth が動きません。</strong>このボードでは、Bluetooth を担当するもう 1 つのコアのファームウェアも UF2 に入れる必要があるためです。バージョンを上げるときは、<code>west.yml</code> と <code>build.yml</code> の <code>v1.0.1</code> を両方とも変えます。ZMK の <code>revision</code> も、そのバージョンの README の例に合わせます。</p></li>
     <li><h4>シールドでパッドを指定する</h4>
 <pre><code>col-gpios = &lt;<em>&amp;modulo_b 4</em> GPIO_ACTIVE_HIGH&gt;;                     <span>/* パッド B4 */</span>
 row-gpios = &lt;<em>&amp;modulo_l 2</em> (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)&gt;;  <span>/* パッド L2 */</span></code></pre>
